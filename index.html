@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HaiSauThangNam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            min-height: 100dvh;
+            background: linear-gradient(135deg, #ffe6f0 0%, #fff5f8 50%, #ffd6e7 100%);
+            font-family: 'Quicksand', 'Segoe UI', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .bg-effects {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100dvh;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .falling-item {
+            position: absolute;
+            top: -10%;
+            pointer-events: none;
+            user-select: none;
+            animation: fallDown linear infinite;
+            opacity: 0.85;
+        }
+
+        @keyframes fallDown {
+            0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+            12% { opacity: 0.85; }
+            88% { opacity: 0.75; }
+            100% { transform: translateY(115dvh) rotate(360deg) translateX(20px); opacity: 0; }
+        }
+
+        .app-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 28px;
+            padding: 28px 20px;
+            border: 2px solid #ffc2d4;
+            box-shadow: 0 12px 35px rgba(255, 105, 160, 0.18);
+            text-align: center;
+            position: relative;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .fade-in {
+            animation: fadeInSoft 0.55s ease forwards;
+        }
+
+        @keyframes fadeInSoft {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .envelope-circle {
+            width: 78px;
+            height: 78px;
+            margin: 0 auto 16px;
+            background: #fff0f5;
+            border-radius: 50%;
+            border: 2px solid #ffc2d4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(244, 114, 182, 0.18);
+            animation: heartbeat 1.8s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.08); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.06); }
+            70% { transform: scale(1); }
+        }
+
+        .heading-cursive {
+            font-family: 'Dancing Script', cursive;
+            font-size: 31px;
+            font-weight: 700;
+            color: #e11d74;
+            line-height: 1.25;
+            margin: 0 0 12px;
+            overflow-wrap: break-word;
+        }
+
+        .subtext {
+            font-size: 15px;
+            font-weight: 600;
+            color: #555;
+            line-height: 1.6;
+            margin: 0 0 24px;
+            overflow-wrap: break-word;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 13px 20px;
+            border-radius: 999px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 15.5px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            user-select: none;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff7eb3 0%, #ff4d94 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(255, 77, 148, 0.35);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.96);
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: #777;
+            border: 1.5px solid #ffc2d4;
+            box-shadow: 0 4px 10px rgba(235, 115, 155, 0.12);
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.96);
+            background: #fff0f5;
+        }
+
+        .btn-small {
+            padding: 10px 18px;
+            font-size: 14px;
+            color: #e11d74;
+            border: 1.5px solid #ff9ec2;
+            background: #ffffff;
+        }
+
+        .ribbon-badge {
+            display: inline-block;
+            max-width: 100%;
+            background: #ffe4ec;
+            color: #e11d74;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            border: 1px solid #ffc2d4;
+            line-height: 1.4;
+        }
+
+        .letter-box {
+            width: 100%;
+            text-align: left;
+            background: #fff9fb;
+            border: 1.5px dashed #ffb3c6;
+            border-radius: 20px;
+            padding: 18px 16px;
+            margin-bottom: 16px;
+        }
+
+        .letter-salutation {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            font-weight: 700;
+            color: #e11d74;
+            margin: 0 0 10px;
+        }
+
+        .letter-paragraph {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #4a4a4a;
+            line-height: 1.65;
+            margin: 0 0 12px;
+            overflow-wrap: break-word;
+        }
+
+        .letter-highlight {
+            color: #d61b6c;
+            font-weight: 700;
+        }
+
+        .letter-signature {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 25px;
+            font-weight: 700;
+            color: #ff2e82;
+            margin: 8px 0 0;
+        }
+
+        .toast {
+            min-height: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #db2777;
+            margin: 0 0 10px;
+        }
+
+        .celebration-emoji {
+            font-size: 48px;
+            margin-bottom: 10px;
+            animation: heartbeat 1.4s ease-in-out infinite;
+        }
+
+        .celebration-text {
+            font-size: 15px;
+            font-weight: 600;
+            color: #4a4a4a;
+            line-height: 1.7;
+            margin: 0 0 22px;
+            text-align: left;
+            background: #fff9fb;
+            border: 1.5px dashed #ffb3c6;
+            border-radius: 20px;
+            padding: 16px;
+            overflow-wrap: break-word;
+        }
+
+        .celebration-text p {
+            margin: 0 0 10px;
+        }
+
+        .celebration-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .burst-item {
+            position: fixed;
+            pointer-events: none;
+            z-index: 99;
+            font-size: 22px;
+            animation: burstOut 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes burstOut {
+            0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot)); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-effects" id="bgEffects" aria-hidden="true"></div>
+
+    <div class="app-wrapper">
+        <!-- BƯỚC 1 -->
+        <section id="step1" class="card fade-in">
+            <div class="ribbon-badge">26/5</div>
+
+            <div class="envelope-circle" aria-hidden="true">
+                <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="16" width="48" height="32" rx="6" fill="#ffffff" stroke="#ff5c9e" stroke-width="3"/>
+                    <path d="M9 18L32 36L55 18" stroke="#ff5c9e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M32 33C28 28 21 27 21 32C21 36 27 36 32 33Z" fill="#ff7eb3"/>
+                    <path d="M32 33C36 28 43 27 43 32C43 36 37 36 32 33Z" fill="#ff7eb3"/>
+                    <circle cx="32" cy="33" r="3" fill="#ff2e82"/>
+                </svg>
+            </div>
+
+            <h1 class="heading-cursive">Cậu có 1 bí mật chưa mở...</h1>
+            <p class="subtext">Sự thật chỉ có một</p>
+
+            <div class="btn-group">
+                <button id="btnYes" class="btn btn-primary" type="button">Có 💖</button>
+                <button id="btnNo" class="btn btn-secondary" type="button">Chưa đâu 🙈</button>
+            </div>
+        </section>
+
+        <!-- BƯỚC 2 -->
+        <section id="step2" class="card hidden">
+            <div class="ribbon-badge">Quà thì về trước còn tớ thì về sau</div>
+
+            <div class="letter-box">
+                <h2 class="letter-salutation">Gửi Phương Ly,</h2>
+                <p class="letter-paragraph">
+                    Hi cậu. Nếu cậu đã quét đến đây thì chắc cũng đoán được phần nào người gửi hộp quà này rồi ha.
+                </p>
+                <p class="letter-paragraph">
+                    Thật ra tớ đã thích thầm cậu cũng được gần 4 năm rồi, nhưng trước giờ cứ giữ mãi trong lòng chứ không dám nói. Năm nay cũng là năm cuối cấp rồi, tớ không muốn làm kẻ nhút nhát và bỏ lỡ cậu thêm một giây phút nào nữa.
+                </p>
+                <p class="letter-paragraph letter-highlight">
+                    Tớ thích cậu. Cậu đồng ý làm người yêu tớ nhé?
+                </p>
+                <p class="letter-signature">— Doraemon</p>
+            </div>
+
+            <div id="toastMsg" class="toast" role="status" aria-live="polite"></div>
+
+            <div class="btn-group">
+                <button id="btnAgree" class="btn btn-primary" type="button">Đồng ý 💕</button>
+                <button id="btnThink" class="btn btn-secondary" type="button">Cho tớ thêm thời gian suy nghĩ 🌷</button>
+                <button id="btnBackToStep1" class="btn btn-secondary btn-small" type="button">Quay lại</button>
+            </div>
+        </section>
+
+        <!-- BƯỚC 3A: ĐỒNG Ý -->
+        <section id="step3" class="card hidden">
+            <div class="celebration-emoji" aria-hidden="true">🥰✨</div>
+            <h2 class="heading-cursive">Cảm ơn cậu nhiều lắm!</h2>
+            <div class="celebration-text">
+                <p>
+                    Dù tớ không quá giỏi giang hay nhiều tiền nhưng thật lòng tớ luôn muốn bên cạnh cậu và điều đó đã thành sự thật. Một điều ước nhỏ mà tớ đã mang theo suốt 4 năm mà cứ ngỡ không bao giờ chạm đến.
+                </p>
+                <p>
+                    Tớ cảm ơn cậu nhiều vì đã tin tưởng và chọn tớ thay vì 1 ai khác.
+                </p>
+            </div>
+            <div class="btn-group">
+                <button id="btnReplay" class="btn btn-secondary btn-small" type="button">Mở lại thư</button>
+                <button id="btnBackHome" class="btn btn-secondary btn-small" type="button">Về đầu</button>
+            </div>
+        </section>
+
+        <!-- BƯỚC 3B: THÊM THỜI GIAN SUY NGHĨ -->
+        <section id="stepThink" class="card hidden">
+            <div class="celebration-emoji" aria-hidden="true">🌷🐰</div>
+            <h2 class="heading-cursive">Tớ hiểu mà, không vội đâu!</h2>
+            <p class="celebration-text">
+                Cậu cứ suy nghĩ thật thoải mái nhé. Dù lúc nào cậu trả lời, tớ vẫn luôn trân trọng cậu 💗
+            </p>
+            <div class="btn-group">
+                <button id="btnReplayFromThink" class="btn btn-secondary btn-small" type="button">Mở lại thư</button>
+                <button id="btnBackHomeFromThink" class="btn btn-secondary btn-small" type="button">Về đầu</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+
+        const bgEffects = document.getElementById('bgEffects');
+        const symbols = ['🌸', '💗', '✨', '🎀', '💕', '🌷'];
+
+        function spawnFallingItem() {
+            const item = document.createElement('span');
+            item.className = 'falling-item';
+            item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+            const left = Math.random() * 94 + 3;
+            const duration = 6.5 + Math.random() * 5.5;
+            const size = 14 + Math.random() * 10;
+
+            item.style.left = left + '%';
+            item.style.fontSize = size + 'px';
+            item.style.animationDuration = duration + 's';
+            item.style.animationDelay = (Math.random() * 1.5) + 's';
+
+            bgEffects.appendChild(item);
+            setTimeout(() => item.remove(), (duration + 2.5) * 1000);
+        }
+
+        for (let i = 0; i < 12; i++) spawnFallingItem();
+        setInterval(spawnFallingItem, 1000);
+
+        function fireBurst(x, y, count = 28) {
+            const burstSymbols = ['💖', '💗', '🌸', '🎀', '✨', '💕'];
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'burst-item';
+                el.textContent = burstSymbols[Math.floor(Math.random() * burstSymbols.length)];
+
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 55 + Math.random() * 130;
+                const tx = Math.cos(angle) * dist;
+                const ty = Math.sin(angle) * dist - 24;
+                const rot = (Math.random() - 0.5) * 300;
+
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+                el.style.setProperty('--tx', tx + 'px');
+                el.style.setProperty('--ty', ty + 'px');
+                el.style.setProperty('--rot', rot + 'deg');
+
+                bgEffects.appendChild(el);
+                setTimeout(() => el.remove(), 1150);
+            }
+        }
+
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        const stepThink = document.getElementById('stepThink');
+        const toastMsg = document.getElementById('toastMsg');
+
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
+        const btnAgree = document.getElementById('btnAgree');
+        const btnThink = document.getElementById('btnThink');
+        const btnBackToStep1 = document.getElementById('btnBackToStep1');
+        const btnReplay = document.getElementById('btnReplay');
+        const btnBackHome = document.getElementById('btnBackHome');
+        const btnReplayFromThink = document.getElementById('btnReplayFromThink');
+        const btnBackHomeFromThink = document.getElementById('btnBackHomeFromThink');
+
+        function switchStep(fromEl, toEl) {
+            fromEl.classList.add('hidden');
+            toEl.classList.remove('hidden');
+            toEl.classList.add('fade-in');
+        }
+
+        async function sendFormspreeNotification(choice) {
+            if (!FORMSPREE_ENDPOINT || FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID')) return;
+            try {
+                await fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        site: 'HaiSauThangNam',
+                        choice,
+                        time: new Date().toLocaleString('vi-VN')
+                    })
+                });
+            } catch (e) {
+                console.warn('Formspree send failed:', e);
+            }
+        }
+
+        const noTexts = ['Chưa đâu 🙈', 'Ơ kìa! 😝', 'Bấm nhầm rồi~', 'Không né được đâu!', 'Bấm "Có" kìa 💖'];
+        let noIndex = 0;
+
+        function dodgeNoButton(e) {
+            if (e) e.preventDefault();
+
+            const rect = btnNo.getBoundingClientRect();
+            const btnW = Math.min(rect.width || 160, 220);
+            const btnH = rect.height || 46;
+            const pad = 16;
+
+            const maxX = Math.max(pad, window.innerWidth - btnW - pad);
+            const maxY = Math.max(pad, window.innerHeight - btnH - pad);
+
+            const randomX = pad + Math.random() * (maxX - pad);
+            const randomY = pad + Math.random() * (maxY - pad);
+
+            btnNo.style.position = 'fixed';
+            btnNo.style.zIndex = '50';
+            btnNo.style.width = 'auto';
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+
+            noIndex = (noIndex + 1) % noTexts.length;
+            btnNo.textContent = noTexts[noIndex];
+        }
+
+        function resetNoButton() {
+            btnNo.style.position = 'static';
+            btnNo.style.zIndex = 'auto';
+            btnNo.style.width = '100%';
+            btnNo.style.left = '';
+            btnNo.style.top = '';
+            btnNo.textContent = noTexts[0];
+            noIndex = 0;
+        }
+
+        btnNo.addEventListener('mouseenter', dodgeNoButton);
+        btnNo.addEventListener('touchstart', dodgeNoButton, { passive: false });
+        btnNo.addEventListener('click', dodgeNoButton);
+
+        btnYes.addEventListener('click', () => {
+            const rect = btnYes.getBoundingClientRect();
+            fireBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 26);
+            resetNoButton();
+            toastMsg.textContent = '';
+            switchStep(step1, step2);
+        });
+
+        btnBackToStep1.addEventListener('click', () => {
+            resetNoButton();
+            toastMsg.textContent = '';
+            switchStep(step2, step1);
+        });
+
+        btnAgree.addEventListener('click', async () => {
+            const rect = btnAgree.getBoundingClientRect();
+            fireBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 36);
+            setTimeout(() => {
+                fireBurst(window.innerWidth * 0.3, window.innerHeight * 0.35, 20);
+                fireBurst(window.innerWidth * 0.7, window.innerHeight * 0.35, 20);
+            }, 220);
+
+            toastMsg.textContent = 'Đang gửi phản hồi...';
+            await sendFormspreeNotification('Đồng ý 💕');
+            toastMsg.textContent = '';
+            switchStep(step2, step3);
+        });
+
+        btnThink.addEventListener('click', async () => {
+            toastMsg.textContent = 'Đang gửi phản hồi...';
+            await sendFormspreeNotification('Cho tớ thêm thời gian suy nghĩ 🌷');
+            toastMsg.textContent = '';
+            switchStep(step2, stepThink);
+        });
+
+        btnReplay.addEventListener('click', () => switchStep(step3, step2));
+        btnReplayFromThink.addEventListener('click', () => switchStep(stepThink, step2));
+
+        btnBackHome.addEventListener('click', () => {
+            resetNoButton();
+            switchStep(step3, step1);
+        });
+        btnBackHomeFromThink.addEventListener('click', () => {
+            resetNoButton();
+            switchStep(stepThink, step1);
+        });
+    </script>
+</body>
+</html>
